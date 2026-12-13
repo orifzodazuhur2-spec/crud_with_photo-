@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Update Book</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Update Book</h1>
+        <div class="form-card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="name">Book name</label>
+                <input type="text" name="name" id="name" value="{{ book.name }}" required>
+
+                <label for="price">Book price</label>
+                <input type="number" name="price" id="price" min="0" step="0.01" value="{{ book.price }}" required>
+
+                <label for="genre_id">Genre</label>
+                <select name="genre_id" id="genre_id" required>
+                    {% for genre in genres %}
+                        <option value="{{ genre.id }}" {% if genre.id == book.genre.id %}selected{% endif %}>{{ genre.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <label for="photo">Book photo</label>
+                {% if book.photo %}
+                    <img class="book-photo" src="{{ book.photo.url }}" alt="{{ book.name }}">
+                {% endif %}
+                <input type="file" name="photo" id="photo" accept="image/*">
+
+                <div class="actions">
+                    <button class="button" type="submit">Save Book</button>
+                    <a class="cancel-button" href="{% url 'book_list' %}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
